@@ -1,0 +1,29 @@
+user model
+fullname
+email
+password
+cart
+isAdmin
+orders
+contact
+picture
+
+
+
+product
+image
+name
+prize
+discount
+bgColor
+panelColor
+textColor
+
+
+/->singup or login
+/shop ->shop
+/user/cart->cart
+/admin->admin Panel
+/owner/product->show all products
+/owner/admin->show admin panel to create product
+
