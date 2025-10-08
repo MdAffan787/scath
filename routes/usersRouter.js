@@ -1,25 +1,10 @@
-const express=require('express');
-const router=express.Router();
-const userModel=require("./models/userModel");
+const express = require('express');
+const router = express.Router();
+const {registerUser}=require("../controllers/authController");
+router.get("/", function(req, res) {
+    res.render("index", { error: "" });
 
-router.get("/",function(req,res)
-{
-    res.render("index.ejs");
 });
-router.get("/register",async function(req,res)
-{
-    try{
-        let{fullName,password,email}=req.body;
-    let user=await userModel.create({
-        fullName,
-        password,
-        email,
-    })
-    }
-    catch (err){
-console.log(err.message);
-    }
-});
+router.post("/register",registerUser);
 
-
-module.exports=router;
+module.exports = router;
