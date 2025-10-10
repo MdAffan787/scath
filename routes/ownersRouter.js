@@ -11,8 +11,8 @@ if(process.env.NODE_ENV==="development")
     if(owners.length > 0)
     {
        return res
-        .status(503)
-        .send("You Are Not Allow To Create Owner!")
+         .status(503)
+         .send("You Are Not Allow To Create Owner!")
     }
     
     let{fullname, email,password}=req.body;
@@ -28,14 +28,13 @@ if(process.env.NODE_ENV==="development")
     
 });
    }
-
-router.get("/",function(req,res)
+router.get("/admin",function(req,res)
 {
-    res.send("hey");
+  let success=req.flash("success");
+
+    res.render("createproducts.ejs",{success});
 });
 
-
-   
 
 
 
