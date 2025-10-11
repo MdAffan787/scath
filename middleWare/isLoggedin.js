@@ -4,7 +4,6 @@ const jwt=require("jsonwebtoken");
 
 
 module.exports=async function (req,res,next){
-     console.log("🧩 Cookies:", req.cookies);
     if(!req.cookies.token)
     {
         req.flash("error","You need to login");

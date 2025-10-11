@@ -45,7 +45,7 @@ module.exports.loginUser=async function(req,res){
     if(result){
          let token= genrateToken(user);
        res.cookie("token",token);
-        res.status(201).send("You are loggedin");
+        res.status(201).redirect("/shop");
     }
     else return res.send("email or password in correct.");
 })
